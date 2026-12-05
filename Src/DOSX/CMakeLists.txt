@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.21)
+project(DOSX LANGUAGES NONE)
+
+file(MAKE_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
+
+set(DOSX_EXE "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/DOSX.EXE")
+
+add_custom_command(
+    OUTPUT "${DOSX_EXE}"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
+    COMMAND "${UASM_COMPILER}" -c -mz -nologo -Sg -nomlib
+            "-I${CMAKE_SOURCE_DIR}/Include"
+            "-I${CMAKE_CURRENT_SOURCE_DIR}"
+            -Fo "${DOSX_EXE}" "${CMAKE_CURRENT_SOURCE_DIR}/DOSX.ASM"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/DOSX.ASM"
+            "${CMAKE_CURRENT_LIST_FILE}"
+    COMMENT "Assembling DOS MZ: DOSX.EXE"
+    VERBATIM
+)
+
+add_custom_target(DOSX ALL DEPENDS "${DOSX_EXE}")
