@@ -4020,7 +4020,7 @@ if ?XMSALLOCRM
 	jz @F
 	test fHost, FH_VCPI		;running as VCPI client?
 	jz @F
-	and fHost, not (FH_XMS or FH_XMS30)
+	and fHost, (not (FH_XMS or FH_XMS30)) and 0FFh
 	jmp noxms
 @@:
   endif

@@ -60,11 +60,11 @@ pNamedObjects dd 0
 			;destructor at offset -4
 khmutex	MUTEX {{{SYNCTYPE_MUTEX},0,0},1,0,0}
 if ?FREELIST
-defaultheap	HEAPDESC {khmutex, HEAP_GROWABLE, 0, offset kheap_defblock,\
-	offset kheap_defblock, 0 }
+defaultheap	HEAPDESC <offset khmutex, HEAP_GROWABLE, 0, offset kheap_defblock,\
+	offset kheap_defblock, 0 >
 else
-defaultheap	HEAPDESC {khmutex, HEAP_GROWABLE, 0, offset kheap_defblock,\
-	offset kheap_defblock, 0, offset (kheap_defblock + ?KHEAPSIZE - 4)}
+defaultheap	HEAPDESC <offset khmutex, HEAP_GROWABLE, 0, offset kheap_defblock,\
+	offset kheap_defblock, 0, offset (kheap_defblock + ?KHEAPSIZE - 4)>
 endif
 
 hKernelHeap dd 0
