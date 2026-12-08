@@ -209,7 +209,7 @@ if ?LOCKTHREAD
 endif
 	mov bl,@flat:[_CTRLBREAKVAR]
 	and bl,_CTRLBREAKFLAG
-	and byte ptr @flat:[_CTRLBREAKVAR],not _CTRLBREAKFLAG
+	and byte ptr @flat:[_CTRLBREAKVAR],byte ptr (not _CTRLBREAKFLAG)
 	mov esi,g_pCtrlHandler
 	.while (esi)
 		mov ebp,esp			;some handlers don't return with 'ret 4'
@@ -302,7 +302,7 @@ endif
 	mov al,05h		;set int 23h protected-mode interrupt vector
 	int 31h
 	; reset BIOS ctrl-break flag
-	and byte ptr @flat:[_CTRLBREAKVAR],not _CTRLBREAKFLAG
+	and byte ptr @flat:[_CTRLBREAKVAR],byte ptr (not _CTRLBREAKFLAG)
 	ret
 	align 4
 Install endp

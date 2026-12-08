@@ -1335,12 +1335,8 @@ local oldexc0e:fword
 	call getflatsel
 	mov es, bx
 	xor cx, cx
-ifdef __JWASM__
-	mov ax, es:[40000000h]	; accepted by Masm, but truncated to 16-bit (=offset 0000)
-else
 	mov edx, 40000000h
 	mov ax, es:[edx]
-endif
 
 continue:
 

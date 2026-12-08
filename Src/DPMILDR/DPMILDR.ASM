@@ -7537,7 +7537,7 @@ endif
 	mov hModDbg,ax
 	call CallLibEntry
 @@:
-	and byte ptr [wErrMode+1],not HBSEM_NOOPENFILEBOX
+	and byte ptr [wErrMode+1],(not HBSEM_NOOPENFILEBOX) and 0FFh
 	@popa
 done:
 	ret

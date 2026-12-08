@@ -3352,7 +3352,7 @@ else
 endif
 	push ds
 	mov ds,eax
-	and byte ptr ds:[4Fh],not 80h	;reset "rm/pm" bit in PSP 
+	and byte ptr ds:[4Fh],(not 80h) and 0FFh	;reset "rm/pm" bit in PSP 
 	pop ds
 
 	invoke String2File, CStr("before int 21h, ax=4b00",13,10)
